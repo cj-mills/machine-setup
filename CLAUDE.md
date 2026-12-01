@@ -1,24 +1,15 @@
 # machine-setup: notes for Claude
 
 Declarative setup for the user's machines (public repo `cj-mills/machine-setup`).
-Start with `README.md`. The design lives in `docs/design.md`, and each decision with its
-rationale in the hub's vault (below); `docs/linux-install.md` and
+Start with `README.md`. The design lives in `docs/design.md`; `docs/linux-install.md` and
 `docs/windows-install.md` are the install runbooks.
 
 Status, open work and the machine's own facts (drives, backups, what was installed by
-hand) are not kept here: this repo is public. On the workstation they are in
-`/mnt/projects/vault/projects/machine-setup/` and `/mnt/projects/hub/environment/`. The
-facts the code needs (the Linux drive's serial, the data drives' UUIDs, the replica's
-drives) and the per-item keep/drop reviews of each machine are in
+hand) are not kept here: this repo is public. On the workstation the machine's facts are
+in `/mnt/projects/hub/environment/`. The facts the code needs (the Linux drive's serial, the
+data drives' UUIDs, the replica's drives) and the per-item keep/drop reviews of each machine are in
 `/mnt/projects/hub/environment/machine-setup/` (`MACHINE_SETUP_PRIVATE`; see
 `docs/design.md`, "Drive layout").
-
-## Decisions are in the vault, not here
-
-This repo's decisions are in the hub's vault, `vault/projects/machine-setup/decisions/` on the `/mnt/projects` drive, and are cited here by name. None are copied into the repo for now (decision `2026-11-24-no-repo-copies-of-decisions-for-now`, in the vault's `decisions/`).
-
-- **To record a decision,** write it as a vault note (the rules: the vault's `CLAUDE.md`). A session started in this repo reaches the vault with `claude --add-dir` on the hub's `vault/`.
-- **To change one,** write a new decision that supersedes it; decisions are written once.
 
 ## Layout
 
