@@ -5,10 +5,9 @@ Start with `README.md`. The design lives in `docs/design.md`; `docs/linux-instal
 `docs/windows-install.md` are the install runbooks.
 
 Status, open work and the machine's own facts (drives, backups, what was installed by
-hand) are not kept here: this repo is public. On the workstation the machine's facts are
-in `/mnt/projects/hub/environment/`. The facts the code needs (the Linux drive's serial, the
-data drives' UUIDs, the replica's drives) and the per-item keep/drop reviews of each machine are in
-`/mnt/projects/hub/environment/machine-setup/` (`MACHINE_SETUP_PRIVATE`; see
+hand) are not kept here: this repo is public. On the workstation the private config the
+code needs (the Linux drive's serial, the data drives' UUIDs, the replica's drives) is in
+the hub's `/mnt/projects/cj-mills/projects-hub/machine-config/machine-setup/` (`MACHINE_SETUP_PRIVATE`; see
 `docs/design.md`, "Drive layout").
 
 ## Layout

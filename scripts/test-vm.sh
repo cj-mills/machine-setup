@@ -93,7 +93,7 @@ qmp_socket="$dir/qmp.sock"
 # as the old install left them) and replica_drives (the other internal drives: name, bus,
 # serial, size, then for data drives the filesystem UUID and label, so the mounts role
 # finds them).
-private="${MACHINE_SETUP_PRIVATE:-/mnt/projects/hub/environment/machine-setup}"
+private="${MACHINE_SETUP_PRIVATE:-/mnt/projects/cj-mills/projects-hub/machine-config/machine-setup}"
 load_replica_facts() {
   [[ -f "$private/workstation.env" ]] || die "no $private/workstation.env (set MACHINE_SETUP_PRIVATE)"
   # shellcheck source=/dev/null

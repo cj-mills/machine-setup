@@ -27,7 +27,7 @@ main() {
   # hub on the workstation, and the copy that install media leave in /etc.
   inventory=(-i inventory/hosts.yml)
   for private in ${MACHINE_SETUP_PRIVATE:+"$MACHINE_SETUP_PRIVATE"} \
-      /mnt/projects/hub/environment/machine-setup /etc/machine-setup; do
+      /mnt/projects/cj-mills/projects-hub/machine-config/machine-setup /etc/machine-setup; do
     if [[ -d "$private/inventory" ]]; then
       inventory+=(-i "$private/inventory")
       echo "Private inventory: $private/inventory"

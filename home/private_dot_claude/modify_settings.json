@@ -5,4 +5,7 @@
 {{- $settings := dict -}}
 {{- if .chezmoi.stdin -}}{{- $settings = fromJson .chezmoi.stdin -}}{{- end -}}
 {{- $settings = setValueAtPath "autoMemoryEnabled" false $settings -}}
+{{- /* A directory added with --add-dir also loads its CLAUDE.md, so a hub session that adds a
+       project gets that project's instructions. */ -}}
+{{- $settings = setValueAtPath "env.CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD" "1" $settings -}}
 {{- toPrettyJson "  " $settings }}

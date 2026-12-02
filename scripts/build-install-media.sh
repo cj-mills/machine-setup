@@ -21,7 +21,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-private="${MACHINE_SETUP_PRIVATE:-/mnt/projects/hub/environment/machine-setup}"
+private="${MACHINE_SETUP_PRIVATE:-/mnt/projects/cj-mills/projects-hub/machine-config/machine-setup}"
 
 # Kernel parameters for the installer itself, ahead of the `---` so the installer
 # doesn't carry them into the installed system, where Ansible manages them

@@ -1,1 +1,1 @@
-/mnt/projects/hub/environment/claude/CLAUDE.md
+/mnt/projects/cj-mills/projects-hub/cross-project-rules.md
