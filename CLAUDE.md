@@ -46,6 +46,7 @@ in `ansible/`: `ansible-playbook site.yml --syntax-check` and
 Run Ansible commands with `</dev/null 2>&1 | cat` (it rejects non-blocking stdio).
 In a fresh worktree, install the git-ignored collections first:
 `ansible-galaxy collection install -r requirements.yml -p collections`.
+Windows configuration: `scripts/check-winget-config.sh`.
 Override a boolean with JSON (`-e '{"nvidia_gpu": true}'`): `-e nvidia_gpu=true` passes
 a string, which `when:` rejects.
 
@@ -124,8 +125,7 @@ Test VMs (`scripts/test-vm.sh`, QEMU/KVM, no root; state in
 - A partition with a drive letter but no filesystem makes Explorer offer to format it,
   which interfered with a Dev Drive format on the real machine (nobody clicks in the VM):
   format first, assign the letter last. ReFS is only available on Pro through `-DevDrive`.
-- winget unit descriptions are YAML flow values: a `:` breaks parsing and a `,` truncates
-  them. A VHDX isn't re-attached at boot; `New-VHD` needs Hyper-V (use `diskpart`).
+- A VHDX isn't re-attached at boot; `New-VHD` needs Hyper-V (use `diskpart`).
 - `.chezmoiignore` gates on `.chezmoi.hostname`, and an ignored template is never
   rendered, so `onepasswordDocument` only runs on the workstation (not in `ms-test`).
 - Ubuntu's AppArmor profile for swtpm only allows the home directory and a few system

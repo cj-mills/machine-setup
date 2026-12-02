@@ -102,7 +102,7 @@ properties:
     # --- Development ------------------------------------------------------------------
     - resource: PSDscResources/Registry
       id: long-paths
-      directives: { description: Long file paths (Node, Python, Unreal), securityContext: elevated }
+      directives: { description: "Long file paths (Node, Python, Unreal)", securityContext: elevated }
       settings:
         Key: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem
         ValueName: LongPathsEnabled
@@ -261,7 +261,7 @@ properties:
     # Suggestions, tips, lock-screen "fun facts", and silently installed suggested apps.
     - resource: PSDscResources/Script
       id: content-delivery-off
-      directives: { description: No suggestions, tips or auto-installed suggested apps }
+      directives: { description: "No suggestions, tips or auto-installed suggested apps" }
       settings:
         GetScript: |
           @{ Result = [string][Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager', 'SilentInstalledAppsEnabled', $null) }
@@ -690,7 +690,7 @@ properties:
       settings: { id: Microsoft.VCRedist.2015+.x64, source: winget }
     - resource: Microsoft.WinGet.DSC/WinGetPackage
       id: mise
-      directives: { description: mise (Node, uv and other per-user tools), securityContext: elevated }
+      directives: { description: "mise (Node, uv and other per-user tools)", securityContext: elevated }
       settings: { id: jdx.mise, source: winget }
       dependsOn: [vcredist]
     - resource: Microsoft.WinGet.DSC/WinGetPackage
