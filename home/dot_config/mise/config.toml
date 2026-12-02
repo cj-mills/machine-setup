@@ -9,6 +9,8 @@ rust = { version = "stable", profile = "default", targets = "wasm32-unknown-unkn
 # wasm-bindgen must match the project's wasm-bindgen crate exactly: projects pin it.
 "github:wasm-bindgen/wasm-bindgen" = "latest"
 "aqua:WebAssembly/binaryen" = "latest"  # wasm-opt
+# Secret scanner for the hub's pre-commit hook. Pinned: it backs a blocking check.
+"aqua:betterleaks/betterleaks" = "1.10.1"
 
 [settings]
 # mise sets RUSTUP_TOOLCHAIN, which beats rust-toolchain.toml in rustup; reading
