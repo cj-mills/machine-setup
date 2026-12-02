@@ -1,0 +1,6 @@
+#!/bin/sh
+# machine-setup's pre-commit hook: the checks the staged changes touch (scripts/check.sh,
+# which CI also runs, in full). Each clone enables it once, through a relative hooks path:
+#   git config core.hooksPath checks
+# The checks read the working tree, so stage everything you changed in the files they cover.
+exec scripts/check.sh --staged

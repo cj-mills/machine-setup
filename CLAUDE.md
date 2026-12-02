@@ -26,7 +26,8 @@ the hub's `/mnt/projects/cj-mills/projects-hub/machine-config/machine-setup/` (`
   bootstrap.ps1, configuration.winget).
 - `scripts/`: snapshot-system.sh / snapshot-windows.ps1 (read-only inventories),
   test-vm.sh, build-install-media.sh, prepare-windows-disk.sh, prepare-data-disk.sh,
-  esp-visibility.sh, blender-pin.sh.
+  esp-visibility.sh, blender-pin.sh, check.sh (+ check-winget-config.sh).
+- `checks/`: the git pre-commit hook; `.github/workflows/checks.yml`: CI. Both run `check.sh`.
 
 ## Working rules for this repo
 
@@ -40,13 +41,13 @@ the hub's `/mnt/projects/cj-mills/projects-hub/machine-config/machine-setup/` (`
 
 ## Testing
 
-Linting (no system Ansible on the host): a scratch venv, `pip install ansible-lint`, then
-in `ansible/`: `ansible-playbook site.yml --syntax-check` and
-`ansible-lint --offline site.yml roles inventory` (passes the `production` profile).
-Run Ansible commands with `</dev/null 2>&1 | cat` (it rejects non-blocking stdio).
-In a fresh worktree, install the git-ignored collections first:
-`ansible-galaxy collection install -r requirements.yml -p collections`.
-Windows configuration: `scripts/check-winget-config.sh`.
+Checks: `scripts/check.sh` runs the winget check (`scripts/check-winget-config.sh`) and the
+Ansible ones (collections install, `ansible-playbook site.yml --syntax-check`,
+`ansible-lint --offline site.yml roles inventory`, `production` profile), with ansible-lint
+and ansible-core pinned in the script and run through `uvx`. CI runs all of it on every push
+and PR; the pre-commit hook runs the checks the staged files touch. Enable the hook once per
+clone: `git config core.hooksPath checks`. For other Ansible commands, run them through the
+same `uvx` pins in `ansible/`, with `</dev/null 2>&1 | cat` (Ansible rejects non-blocking stdio).
 Override a boolean with JSON (`-e '{"nvidia_gpu": true}'`): `-e nvidia_gpu=true` passes
 a string, which `when:` rejects.
 
