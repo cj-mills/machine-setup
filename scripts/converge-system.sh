@@ -18,7 +18,7 @@ main() {
   host="$(hostname -s)"
 
   if ! ansible-inventory --host "$host" >/dev/null 2>&1; then
-    echo "Host '$host' is not in ansible/inventory/hosts.yml — add it before converging." >&2
+    echo "No inventory entry for host '$host'. Add it to ansible/inventory/hosts.yml, then converge again." >&2
     exit 1
   fi
 
