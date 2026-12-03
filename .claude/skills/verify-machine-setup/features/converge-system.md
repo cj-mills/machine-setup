@@ -29,7 +29,7 @@ Preconditions:
 - **Preview.** Ask what a converge would change. Run `"$H" drive converge-check 'cd ~/.local/share/chezmoi && scripts/converge-system.sh --check --diff'`. Exit code `0`; the `PLAY RECAP` line for `ms-test` has `changed=0 unreachable=0 failed=0`. Any `changed=` above 0 is a finding: the log's `--diff` output names the task.
 - **Re-run.** Converge for real. Run `"$H" drive converge 'cd ~/.local/share/chezmoi && scripts/converge-system.sh'`. Exit code `0`; `PLAY RECAP` has `changed=0` and `failed=0`.
 - **Tags.** Converge one role. Run `"$H" drive converge-tags 'cd ~/.local/share/chezmoi && scripts/converge-system.sh --tags docker'`. Exit code `0`; the log's task names are the always-run pre-task and `docker : …` tasks only.
-- **Unknown host.** Rename the guest and converge. Run `"$H" drive unknown-host 'sudo hostnamectl set-hostname not-in-inventory && cd ~/.local/share/chezmoi && scripts/converge-system.sh; rc=$?; sudo hostnamectl set-hostname ms-test; exit $rc'`. Exit code `1`; the log says `Host 'not-in-inventory' is not in ansible/inventory/hosts.yml — add it before converging.` Then `"$H" doctor` shows the hostname `ms-test` again.
+- **Unknown host.** Rename the guest and converge. Run `"$H" drive unknown-host 'sudo hostnamectl set-hostname not-in-inventory && cd ~/.local/share/chezmoi && scripts/converge-system.sh; rc=$?; sudo hostnamectl set-hostname ms-test; exit $rc'`. Exit code `1`; the log says `No inventory entry for host 'not-in-inventory'. Add it to ansible/inventory/hosts.yml, then converge again.` Then `"$H" doctor` shows the hostname `ms-test` again.
 
 ## Gotchas
 
