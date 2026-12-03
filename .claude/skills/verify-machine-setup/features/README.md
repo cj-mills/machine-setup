@@ -50,7 +50,8 @@ name only user commands, required state and observable proof.
   re-running it, previewing with `--check --diff`, limiting with `--tags`, and refusing an
   unknown host.
 - [Apply and update the user layer](./user-layer.md) covers `chezmoi apply` and `chezmoi
-  update` (unreachable over the VM's SSH; see its prerequisites).
+  update` (drivable over SSH once the converge passes; GNOME settings in the desktop
+  session are not).
 
 Not mapped here: Windows (`windows/`, VM `ms-win`), the Ubuntu install media and first
 boot (`linux/`, VM `ms-replica`), data-drive mounts (need a host with `mounts_list`;
