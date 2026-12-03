@@ -39,6 +39,20 @@ the hub's `/mnt/projects/cj-mills/projects-hub/machine-config/machine-setup/` (`
   `/dev/disk/by-id/...` only: kernel `nvmeN` names change between boots.
 - Verify in a test VM before the user runs anything on real hardware.
 
+## Agent skills
+
+### Issue tracker
+
+machine-setup's issues are GitHub issues on `cj-mills/machine-setup`. Before creating, reading, linking or relabelling one, read `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Every open issue carries one label naming its next session. Before labelling an issue, or to choose the skill a session opens with, read `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
 ## Testing
 
 Checks: `scripts/check.sh` runs the winget check (`scripts/check-winget-config.sh`) and the
