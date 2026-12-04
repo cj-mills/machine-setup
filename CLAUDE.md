@@ -47,7 +47,7 @@ machine-setup's issues are GitHub issues on `cj-mills/machine-setup`. Before cre
 
 ### Triage labels
 
-Every open issue carries one label naming its next session. Before labelling an issue, or to choose the skill a session opens with, read `docs/agents/triage-labels.md`.
+Before labelling an issue, read `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
