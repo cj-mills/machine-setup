@@ -8,4 +8,9 @@
 {{- /* A directory added with --add-dir also loads its CLAUDE.md, so a hub session that adds a
        project gets that project's instructions. */ -}}
 {{- $settings = setValueAtPath "env.CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD" "1" $settings -}}
+{{- $settings = setValueAtPath "extraKnownMarketplaces.projects-hub.source" (dict "source" "github" "repo" "cj-mills/projects-hub") $settings -}}
+{{- $_ := unset (get $settings "extraKnownMarketplaces") "mattpocock" -}}
+{{- $settings = setValueAtPath "enabledPlugins.mattpocock-skills@projects-hub" true $settings -}}
+{{- $settings = setValueAtPath "enabledPlugins.cjm-skills@projects-hub" true $settings -}}
+{{- $settings = setValueAtPath "enabledPlugins.mattpocock-skills@claude-plugins-official" false $settings -}}
 {{- toPrettyJson "  " $settings }}
