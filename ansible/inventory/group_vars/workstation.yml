@@ -185,6 +185,15 @@ vendor_repos_list:
       - docker-buildx-plugin
       - docker-compose-plugin
 
+  - name: tailscale
+    key_url: "https://pkgs.tailscale.com/stable/ubuntu/{{ ansible_facts['distribution_release'] }}.noarmor.gpg"
+    key_format: gpg
+    fingerprints: [2596A99EAAB33821893C0A79458CA832957F5868]
+    uris: https://pkgs.tailscale.com/stable/ubuntu
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components: main
+    packages: [tailscale]
+
 # Repositories that are no longer wanted (dropped tools).
 vendor_repos_absent:
   - nodesource  # Node.js now comes from mise
