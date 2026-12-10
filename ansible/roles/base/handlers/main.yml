@@ -2,6 +2,16 @@
   ansible.builtin.command: update-grub
   changed_when: true
 
+- name: Reload udev rules
+  ansible.builtin.command: udevadm control --reload
+  changed_when: true
+  listen: Apply udev rules to PCI devices
+
+- name: Replay PCI device events
+  ansible.builtin.command: udevadm trigger --subsystem-match=pci --action=change
+  changed_when: true
+  listen: Apply udev rules to PCI devices
+
 # Recompiles every profile in /etc/apparmor.d with the parser's current options. The
 # cache is checked against profile files only, not parser.conf, so it goes first.
 # Running processes keep their old label until they are restarted.

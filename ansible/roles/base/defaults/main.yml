@@ -1,2 +1,3 @@
 # Kernel parameters added to the GRUB default; hosts set this in host_vars.
 base_grub_cmdline_extra: []
+base_pci_keep_awake: []
