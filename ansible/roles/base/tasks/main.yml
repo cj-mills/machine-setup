@@ -15,6 +15,17 @@
   when: base_grub_cmdline_extra | length > 0
   notify: Update GRUB
 
+- name: Keep the listed PCI devices out of runtime sleep
+  ansible.builtin.copy:
+    dest: /etc/udev/rules.d/90-machine-setup-pci-awake.rules
+    content: |
+      {% for device in base_pci_keep_awake %}
+      ACTION=="add|change|bind", SUBSYSTEM=="pci", ATTR{vendor}=="{{ device.vendor }}", ATTR{device}=="{{ device.device }}", ATTR{power/control}="on"
+      {% endfor %}
+    mode: "0644"
+  when: base_pci_keep_awake | length > 0
+  notify: Apply udev rules to PCI devices
+
 # The kernel's attachment matcher mishandles diff-encoded DFAs, so a profile whose
 # attachment nests alternations never attaches, silently: Ubuntu's `firefox`, which grants
 # Mozilla's deb the user namespaces its sandbox needs. Drop this once the kernel is fixed
