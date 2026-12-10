@@ -20,7 +20,7 @@
     dest: /etc/udev/rules.d/90-machine-setup-pci-awake.rules
     content: |
       {% for device in base_pci_keep_awake %}
-      ACTION=="add|change", SUBSYSTEM=="pci", ATTR{vendor}=="{{ device.vendor }}", ATTR{device}=="{{ device.device }}", ATTR{power/control}="on"
+      ACTION=="add|change|bind", SUBSYSTEM=="pci", ATTR{vendor}=="{{ device.vendor }}", ATTR{device}=="{{ device.device }}", ATTR{power/control}="on"
       {% endfor %}
     mode: "0644"
   when: base_pci_keep_awake | length > 0
